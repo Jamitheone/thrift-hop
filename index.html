@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Thrift Hop</title>
+<meta property="og:title" content="Thrift Hop"><meta property="og:description" content="Ride a scooter through a golden Saturday and thrift the perfect outfit."><meta property="og:image" content="https://jamitheone.github.io/thrift-hop/icon-512.png"><meta property="og:url" content="https://jamitheone.github.io/thrift-hop/">
+<meta name="claude:search" content="A portrait phone game about a Saturday of thrifting: ride a scooter around a 3D town, hunt clothes rails, stack coupons, haggle at a yard sale, dress up in the mirror and unpack the haul. Warm golden storybook look.">
+<meta name="description" content="Ride a pastel scooter through a golden Saturday and find the perfect outfit for almost nothing.">
+<meta name="theme-color" content="#f7c4c4"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Thrift Hop"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head>
+<body>
+<canvas id="c" aria-label="Your town on a Saturday afternoon"></canvas>
+<div id="hud" hidden>
+  <div class="top"><div class="pills"><b id="cash"></b><b id="cps"></b><b id="bagn"></b></div><button id="phone" class="round" aria-label="Open your phone and map"><svg class="i" viewBox="0 0 32 32"><path d="M10 3h12a2 2 0 012 2v22a2 2 0 01-2 2H10a2 2 0 01-2-2V5a2 2 0 012-2zM14 25h4"/></svg></button></div>
+  <div class="chip"><svg id="arrow" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3l10 23-10-6-10 6z"/></svg><span><b id="tname"></b><small id="tdist"></small></span></div>
+  <p id="how" aria-live="polite"></p><button id="enter" class="go" hidden></button>
+</div>
+<div id="ui" hidden></div>
+<div id="toast" role="status"></div>
+<button id="pause" hidden>Paused<small>Tap to carry on</small></button>
+<div id="load"><div class="wheel"></div><p>Warming up the scooter</p></div>
+<script type="module" src="main.js"></script>
+</body>
+</html>
