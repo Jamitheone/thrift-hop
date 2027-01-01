@@ -167,7 +167,7 @@ export function load(text) {
   s.sat = int(j.sat, 1, 1e6, 1); s.seed = int(j.seed, 1, 4e9, 1); s.cash = int(j.cash, 0, 1e7, START_CASH); s.saved = int(j.saved, 0, 1e9, 0); s.best = int(j.best, 0, 1e9, 0); s.mute = j.mute === true; s.music = j.music !== false;
   const seen = new Set(), uniq = (a) => a.map(cleanItem).filter((i) => i && !seen.has(i.id) && seen.add(i.id));
   s.closet = uniq(arr(j.closet)); for (const i of STARTER) if (!seen.has(i.id)) { s.closet.push({ ...i }); seen.add(i.id); }
-  s.coupons = arr(j.coupons).filter((c) => Object.hasOwn(COUPONS, c)).slice(-12); if (!Array.isArray(j.coupons)) s.coupons = ['p15'];
+  s.coupons = arr(j.coupons).filter((c) => Object.hasOwn(COUPONS, c)).slice(-99); if (!Array.isArray(j.coupons)) s.coupons = ['p15'];
   s.decor = arr(j.decor).filter((d) => d && Object.hasOwn(DECOR, d.d) && Number.isFinite(d.x) && Number.isFinite(d.y)).map((d) => ({ d: d.d, x: Math.max(0, Math.min(1, d.x)), y: Math.max(0, Math.min(1, d.y)) })).filter((d, i, a) => a.findIndex((e) => e.d === d.d) === i);
   s.looks = arr(j.looks).filter((l) => l && Array.isArray(l.items)).map((l) => ({ sat: int(l.sat, 1, 1e6, 1), hearts: int(l.hearts, 1, 5, 3), friend: FRIENDS.some((f) => f.name === l.friend) ? l.friend : 'Juniper', occasion: typeof l.occasion === 'string' ? l.occasion.slice(0, 60).replace(/[<>&]/g, '') : '', items: l.items.map(cleanItem).filter(Boolean) })).filter((l) => l.items.length).slice(-40);
   s.wear = arr(j.wear).filter((id) => s.closet.some((i) => i.id === id)); if (!s.wear.length) s.wear = ['s0', 's1', 's2']; s.taught = arr(j.taught).filter((t) => typeof t === 'string').slice(0, 30);
@@ -175,6 +175,8 @@ export function load(text) {
     if (Number.isFinite(d.x) && Number.isFinite(d.z) && Math.hypot(d.x, d.z) < 130) { f.x = d.x; f.z = d.z; f.h = Number.isFinite(d.h) ? d.h : 0; } if (Object.hasOwn(PLACES, d.target)) f.target = d.target; s.day = f; }
   return s;
 }
+// numbers that only go up as you play, most important first. Tells a newer game from an older copy.
+export const rank = (s) => [+s.made, s.sat, s.saved, s.closet.length, s.decor.length, s.day ? 1 : 0, s.day?.done.length || 0, s.day?.bag.length || 0, s.day?.coins.length || 0, s.taught.length];
 // ---------- what the player does, as pure state changes
 export function buy(s, place, items, prices, total, used = []) {
   if (total > s.cash || !items.length) return false; const sum = prices.reduce((a, b) => a + b, 0) || 1; let left = total;
